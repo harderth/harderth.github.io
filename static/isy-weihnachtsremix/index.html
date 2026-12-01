@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Der ISy-Weihnachtsremix</title>
+<title>ISy Proceedings of Christmas</title>
 <style>
   :root{
     --night:#0b1530; --night2:#1b2f5e; --paper:#fff8e9; --ink:#2a1c14;
@@ -28,6 +28,7 @@
   .sound{position:fixed;top:32px;right:14px;z-index:6;background:#ffffff1c;color:var(--paper);border:1px solid #ffffff50;border-radius:99px;padding:7px 13px;cursor:pointer;font:inherit;font-size:13px}
   main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:76px 18px 90px}
   h1{font-family:var(--serif);font-size:clamp(32px,7vw,54px);line-height:1.08;text-align:center;text-wrap:balance;text-shadow:0 0 28px #f2b84b66}
+  .kicker{text-align:center;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
   .sub{text-align:center;color:#cdd6f4;margin:14px auto 0;max-width:46ch;line-height:1.55}
 
   /* Türchen */
@@ -108,7 +109,8 @@
 
 <main>
   <section id="intro">
-    <h1>Der ISy-<br>Weihnachtsremix</h1>
+    <p class="kicker">Vol. 2026 · Weihnachtsausgabe</p>
+    <h1>ISy Proceedings<br>of Christmas</h1>
     <p class="sub">Die Weihnachtswichtel haben unsere Publikationsliste in die Finger bekommen. Findest du die echten Titel wieder?</p>
     <div class="door-wrap" id="doorWrap">
       <div class="behind">
@@ -268,7 +270,7 @@ function resize(){ W=cv.width=innerWidth; H=cv.height=innerHeight;
 addEventListener("resize",resize); resize();
 function burst(n=60){
   if(calm) return;
-  for(let i=0;i<n;i++) bits.push({x:W/2,y:H*.45,vx:(Math.random()-.5)*13,vy:-Math.random()*11-2,life:90,
+  for(let i=0;i<n;i++) bits.push({x:W/2,y:H*.45,vx:(Math.random()-.5)*13,vy:-Math.random()*11-2,born:performance.now(),
     icon:["⭐","🍪","❄️","🎁","✨"][Math.random()*5|0],s:14+Math.random()*16});
 }
 function frame(t){
@@ -279,8 +281,8 @@ function frame(t){
     if(f.y>H){f.y=-4;f.x=Math.random()*W;}
     cx.beginPath(); cx.arc(f.x,f.y,f.r,0,7); cx.fill();
   }
-  bits = bits.filter(b=>--b.life>0);
-  for(const b of bits){ b.vy+=.28; b.x+=b.vx; b.y+=b.vy; cx.globalAlpha=Math.min(1,b.life/30); cx.fillStyle="#fff"; cx.font=b.s+"px sans-serif"; cx.fillText(b.icon,b.x,b.y); }
+  bits = bits.filter(b=>t-b.born<1600);
+  for(const b of bits){ b.vy+=.28; b.x+=b.vx; b.y+=b.vy; cx.globalAlpha=Math.max(0,Math.min(1,(1600-(t-b.born))/500)); cx.fillStyle="#fff"; cx.font=b.s+"px sans-serif"; cx.fillText(b.icon,b.x,b.y); }
   cx.globalAlpha=1;
   if(!calm) requestAnimationFrame(frame);
 }
@@ -395,7 +397,7 @@ function drawCert(points, rank){
   c.font="60px sans-serif"; c.fillStyle="#000";
   c.fillText("🎄",150,150); c.fillText("🎄",1050,150);
   c.fillStyle="#1f6b45"; c.font=`bold 72px ${serif}`; c.fillText("Weihnachtsurkunde",600,150);
-  c.fillStyle="#6f5d4e"; c.font=`30px ${serif}`; c.fillText("Der ISy-Weihnachtsremix · Advent 2026",600,205);
+  c.fillStyle="#6f5d4e"; c.font=`30px ${serif}`; c.fillText("ISy Proceedings of Christmas · Vol. 2026",600,205);
   c.fillStyle="#2a1c14"; c.font=`34px ${serif}`; c.fillText("Hiermit wird feierlich der Titel verliehen:",600,300);
   c.fillStyle="#b3202e"; c.font=`bold 60px ${serif}`;
   const y = wrapText(c, rank.title, 600, 390, 960, 72);
@@ -411,7 +413,7 @@ function drawCert(points, rank){
 function finish(){
   const points = state.results.filter(Boolean).length;
   const rank = RANKS.find(r=>points>=r.min);
-  state.shareText = `🎄 ISy-Weihnachtsremix: ${points}/${order.length}\n${state.results.map(r=>r?"🍪":"▫️").join("")}\nMein Titel: ${rank.title}`;
+  state.shareText = `🎄 ISy Proceedings of Christmas: ${points}/${order.length}\n${state.results.map(r=>r?"🍪":"▫️").join("")}\nMein Titel: ${rank.title}`;
   $("game").hidden = true; $("end").hidden = false;
   drawCert(points, rank);
   $("recap").replaceChildren(...order.map(q=>{
