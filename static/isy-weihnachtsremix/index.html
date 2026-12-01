@@ -84,7 +84,7 @@
   .santa strong{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
   .santa p{font-family:var(--serif);line-height:1.5}
   .meta{font-size:13px;color:var(--muted);margin:12px 0 16px;line-height:1.5}
-  .meta a{color:var(--red)}
+  .meta a,.recap a{color:var(--red);overflow-wrap:anywhere}
 
   /* Ergebnis */
   canvas#cert{display:block;width:100%;height:auto;border-radius:10px;margin:6px 0 18px;box-shadow:0 6px 20px #0004}
@@ -155,7 +155,7 @@
     </article>
   </section>
 
-  <p class="foot">Prototyp. Die Remixe, falschen Antworten und Gutachten sind frei erfunden.<br>
+  <p class="foot">Die Remixe, falschen Antworten und Gutachten sind frei erfunden.<br>
   Originaltitel: <a style="color:inherit" href="https://www.th-luebeck.de/isy/publikationen/" target="_blank" rel="noopener">ISy-Publikationsliste</a>, abgerufen am 01.12.2026.</p>
 </main>
 
@@ -166,47 +166,55 @@
 const QUESTIONS = [
   { year:2024, type:"Konferenzbeitrag",
     remix:"Lost in [[Spekulatius]]: A Digital Game-based Learning System to Enhance [[Plätzchenbacken]] Skills in Introductory Courses",
+    source:{label:"PACIS 2024 Proceedings (AIS eLibrary)", url:"https://aisel.aisnet.org/pacis2024/track14_educ/track14_educ/3/"},
     original:"Lost in Code: A Digital Game-based Learning System to Enhance Programming Skills in Introductory Courses",
     fakes:["Lost in Space: A Digital Game-based Learning System to Enhance Navigation Skills in Introductory Courses",
            "Lost in Data: A Digital Game-based Learning System to Enhance Statistics Skills in Introductory Courses"],
     santa:"Die Studie wurde mit 40 Blechen Spekulatius repliziert. 39 waren verbrannt." },
   { year:2023, type:"Konferenzbeitrag",
     remix:"Der [[GLÜHWEINCoach]] – eine interaktive Online-Plattform zur Förderung proaktiven [[Schenkens]] und Reduktion von Belastungen [[im Advent]]",
+    source:{label:"doi.org/10.25368/2024.282", url:"https://doi.org/10.25368/2024.282"},
     original:"Der STUDYCoach – eine interaktive Online-Plattform zur Förderung proaktiven Verhaltens und Reduktion von Belastungen im Studium",
     fakes:["Der STUDYBuddy – eine interaktive Online-Plattform zur Förderung proaktiven Lernens und Reduktion von Abbrüchen im Studium",
            "Der CAMPUSCoach – eine mobile App zur Förderung gesunden Verhaltens und Reduktion von Stress in der Prüfungsphase"],
     santa:"Proaktives Schenken heißt: im August anfangen. Bisher hat das niemand geschafft." },
   { year:2025, type:"Input beim University:Future Festival",
     remix:"[[Elfen und Eierpunsch]]: Wie ChatGPT [[Wichtel]] zum Leben erweckt",
+    source:{label:"doi.org/10.5281/zenodo.15384622", url:"https://doi.org/10.5281/zenodo.15384622"},
     original:"Dungeons and Dashboards: Wie ChatGPT Personas zum Leben erweckt",
     fakes:["Dungeons and Didactics: Wie ChatGPT Lernszenarien zum Leben erweckt",
            "Drachen und Datenpunkte: Wie ChatGPT Avatare zum Leben erweckt"],
     santa:"Meine Wichtel-Persona heißt Wilma, ist 312 Jahre alt und wünscht sich weniger Meetings." },
   { year:2026, type:"Lightning-Talk",
     remix:"2040 [[Zimtsterne]] für digitale [[Besinnlichkeit]]: Die [[PlätzchenMoot]] DACH 2025",
+    source:{label:"doi.org/10.5281/zenodo.20843537", url:"https://doi.org/10.5281/zenodo.20843537"},
     original:"2040 Tassen Kaffee für digitale Souveränität: Die MoodleMoot DACH 2025",
     fakes:["2040 Gründe für digitale Teilhabe: Die MoodleMoot DACH 2025",
            "2040 Stunden Code für digitale Unabhängigkeit: Die MoodleMoot DACH 2025"],
     santa:"2040 Zimtsterne sind kein Catering. Das ist ein Forschungsdesign." },
   { year:2024, type:"Konferenzbeitrag",
     remix:"Don’t [[bake]], just [[wish]]: Towards a [[Wunschzettel]] Engineering Approach for a More Generative [[Geschenke]] Orchestration Management",
+    source:{label:"doi.org/10.5220/0012710300003711", url:"https://doi.org/10.5220/0012710300003711"},
     original:"Don’t train, just prompt: Towards a Prompt Engineering Approach for a More Generative Container Orchestration Management",
     fakes:["Don’t code, just chat: Towards a Prompt Engineering Approach for a More Generative Software Project Management",
            "Don’t tune, just ask: Towards a Prompt Engineering Approach for a More Generative Cloud Resource Management"],
     santa:"„Just wish“ funktioniert bei mir seit Jahrhunderten. Reviewer 2 bleibt skeptisch." },
   { year:2024, type:"Konferenzbeitrag",
     remix:"Digital Nudging in [[Weihnachtsmarkt]] Environments: Enhancing [[Selbstbeherrschung am Mandelstand]] Through [[Lebkuchen]]-Centric Design",
+    source:{label:"doi.org/10.1007/978-3-031-61672-3_1", url:"https://doi.org/10.1007/978-3-031-61672-3_1"},
     original:"Digital Nudging in Online-Learning Environments: Enhancing Self-regulation and Decision Through Usability-Centric Design",
     fakes:["Digital Nudging in Learning Management Systems: Enhancing Motivation and Engagement Through User-Centric Design",
            "Digital Nudging in Online-Learning Environments: Enhancing Self-motivation and Reflection Through Gamification-Centric Design"],
     santa:"Der wirksamste Nudge am Mandelstand ist ein leeres Portemonnaie." },
   { year:2025, type:"Beitrag zu ReMoodle 2025",
     remix:"Erlaubtes [[Naschen]] [[unterm Tannenbaum]]",
+    source:{label:"remoodle.de", url:"https://remoodle.de/schummeln.html"},
     original:"Erlaubtes Schummeln in Moodle",
     fakes:["Erlaubtes Spicken in Prüfungen","Erlaubtes Abschreiben im Onlinekurs"],
     santa:"Ich führe eine Liste. Zweimal geprüft. Dieses Naschen steht NICHT drauf." },
   { year:2016, type:"Beitrag zur Campus Innovation",
     remix:"Möge der [[Stollen]] mit Euch sein – Viel zu [[naschen]] wir noch haben",
+    source:{label:"Aufzeichnung (Lecture2Go, Uni Hamburg)", url:"https://lecture2go.uni-hamburg.de/l2go/-/get/l/4803"},
     original:"Möge der MOOC mit Euch sein – Viel zu lernen wir noch haben",
     fakes:["Möge das Moodle mit Euch sein – Viel zu klicken wir noch haben",
            "Möge die OER mit Euch sein – Viel zu teilen wir noch haben"],
@@ -226,6 +234,7 @@ let state, order = [];
 
 const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
 const el = (tag, text, cls) => { const e=document.createElement(tag); if(text!=null)e.textContent=text; if(cls)e.className=cls; return e; };
+const extLink = (text, url) => { const a=el("a",text); a.href=url; a.target="_blank"; a.rel="noopener"; return a; };
 const plain = s => s.replace(/\[\[|\]\]/g,"");
 
 /* ---------- Ton: kleine Glöckchen per WebAudio, standardmäßig aus ---------- */
@@ -350,9 +359,8 @@ function answer(btn){
   else { burst(45); chime([784,988,1319]); }
   $("verdict").textContent = ok ? "Gutachten: Accept – du warst brav" : "Gutachten: Reject – ab auf die Unartig-Liste";
   $("comment").textContent = q.santa;
-  const link = el("a","Zur Publikationsliste");
-  link.href = "https://www.th-luebeck.de/isy/publikationen/"; link.target="_blank"; link.rel="noopener";
-  $("meta").replaceChildren(`Das Original ist von ${q.year} (${q.type}). `, link);
+  $("meta").replaceChildren(`Das Original ist von ${q.year} (${q.type}).`, el("br"),
+    "📚 Quelle: ", extLink(q.source.label, q.source.url));
   $("next").textContent = state.i === order.length-1 ? "Urkunde auspacken 🎁" : "Nächster Remix →";
   $("jokers").hidden = true; $("reveal").hidden = false;
   updateHud();
@@ -407,7 +415,8 @@ function finish(){
   $("game").hidden = true; $("end").hidden = false;
   drawCert(points, rank);
   $("recap").replaceChildren(...order.map(q=>{
-    const li = el("li"); li.append(el("strong",q.original), el("br"), `Remix: ${plain(q.remix)}`); return li;
+    const li = el("li"); li.append(el("strong",q.original), el("br"), `Remix: ${plain(q.remix)}`, el("br"),
+      "Quelle: ", extLink(q.source.label, q.source.url)); return li;
   }));
   scrollTo({top:0});
   burst(points>=6?150:60);
